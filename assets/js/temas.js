@@ -145,13 +145,16 @@
   window.aematecTemas = api;
 
   // ---------- En el navegador ----------
+  const CLAVE_DESACTIVADO = "aematec-tema-desactivado";
   const memoria = (almacen, clave, valor) => {
     try {
       if (valor === undefined) return window[almacen].getItem(clave);
-      window[almacen].setItem(clave, valor);
+      if (valor === null) window[almacen].removeItem(clave);
+      else window[almacen].setItem(clave, valor);
     } catch { /* Navegación privada o almacenamiento bloqueado: se sigue sin recordar. */ }
     return null;
   };
+  const temaDesactivado = () => memoria("localStorage", CLAVE_DESACTIVADO) === "1";
 
   // Lee config/tema con la API REST de Firestore (lectura pública, sin cargar el SDK en todas las páginas).
   // Se guarda 10 minutos en la pestaña para no leerlo en cada página.
@@ -172,6 +175,9 @@
   }
 
   let aplicado = null;
+  let temaDisponible = null;
+  let fechaActual = null;
+  let esVistaPrevia = false;
 
   function quitarTema() {
     document.documentElement.removeAttribute("data-tema");
@@ -179,6 +185,31 @@
     document.querySelectorAll(".tema-aviso, .tema-particulas").forEach(el => el.remove());
     document.querySelectorAll(".tema-guirnalda, .tema-pie").forEach(el => el.remove());
     aplicado = null;
+  }
+
+  function actualizarControlPie() {
+    const wrap = document.querySelector("#tema-toggle-wrap");
+    const btn = document.querySelector("#tema-toggle");
+    if (!wrap || !btn) return;
+    if (!temaDisponible) {
+      wrap.hidden = true;
+      return;
+    }
+    wrap.hidden = false;
+    btn.textContent = aplicado ? "Quitar tema de temporada" : "Activar tema de temporada";
+    if (!btn.dataset.temaListo) {
+      btn.dataset.temaListo = "1";
+      btn.addEventListener("click", () => {
+        if (aplicado) {
+          if (!esVistaPrevia) memoria("localStorage", CLAVE_DESACTIVADO, "1");
+          quitarTema();
+        } else {
+          memoria("localStorage", CLAVE_DESACTIVADO, null);
+          aplicarTema(temaDisponible, fechaActual, { vistaPrevia: esVistaPrevia });
+        }
+        actualizarControlPie();
+      });
+    }
   }
 
   function cargarEstilos() {
@@ -239,7 +270,10 @@
   function aplicarTema(tema, fecha, { vistaPrevia = false } = {}) {
     if (aplicado === tema) return;
     quitarTema();
-    if (!tema) return;
+    if (!tema) {
+      actualizarControlPie();
+      return;
+    }
     aplicado = tema;
     cargarEstilos();
     document.documentElement.dataset.tema = tema.id;
@@ -247,8 +281,10 @@
 
     const clave = `${tema.id}-${fecha.slice(0, 4)}`;
     const sinAnimacion = memoria("localStorage", `aematec-tema-sin-animacion-${clave}`) === "1";
+    const yaAnimado = memoria("sessionStorage", `aematec-tema-animado-${clave}`) === "1";
     const reducirMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const animar = tema.estilo === "festivo" && (tema.particulas || tema.escena) && !sinAnimacion && !reducirMovimiento;
+    const animar = tema.estilo === "festivo" && (tema.particulas || tema.escena) && !sinAnimacion && !reducirMovimiento && (vistaPrevia || !yaAnimado);
+    actualizarControlPie();
 
     cargarPixel().catch(() => null).then(() => {
       if (aplicado !== tema) return; // mientras tanto se cambió o quitó el tema
@@ -257,7 +293,11 @@
         memoria("sessionStorage", `aematec-tema-aviso-${clave}`, "1");
         mostrarAviso(tema, fecha, { animar, clave, vistaPrevia });
       }
-      if (animar && window.aematecPixel) { if (tema.escena) lanzarEscena(tema.escena); else lanzarParticulas(tema.particulas); }
+      if (animar && window.aematecPixel) {
+        if (!vistaPrevia) memoria("sessionStorage", `aematec-tema-animado-${clave}`, "1");
+        if (tema.escena) lanzarEscena(tema.escena);
+        else lanzarParticulas(tema.particulas);
+      }
     });
   }
 
@@ -268,6 +308,7 @@
     aviso.innerHTML = `<span class="tema-aviso__icono" aria-hidden="true"></span><p class="tema-aviso__texto"></p>
       <div class="tema-aviso__acciones">
         ${animar ? '<button type="button" class="tema-aviso__detener">Detener animación</button>' : ""}
+        <button type="button" class="tema-aviso__quitar">Quitar tema</button>
         <button type="button" class="tema-aviso__cerrar" aria-label="Cerrar aviso"><span aria-hidden="true">✕</span></button>
       </div>`;
     if (window.aematecPixel) aviso.querySelector(".tema-aviso__icono").appendChild(window.aematecPixel.iconoDeTema(tema.id, 3));
@@ -279,6 +320,11 @@
       memoria("localStorage", `aematec-tema-sin-animacion-${clave}`, "1");
       document.querySelector(".tema-particulas")?.remove();
       cerrar();
+    });
+    aviso.querySelector(".tema-aviso__quitar")?.addEventListener("click", () => {
+      if (!vistaPrevia) memoria("localStorage", CLAVE_DESACTIVADO, "1");
+      quitarTema();
+      actualizarControlPie();
     });
     document.body.appendChild(aviso);
     // Se oculta solo después de unos segundos, salvo que la persona lo esté usando.
@@ -447,11 +493,21 @@
     const pedido = new URLSearchParams(window.location.search).get("tema");
     if (pedido) {
       const tema = TEMAS.find(t => t.id === pedido) || null;
-      return aplicarTema(tema, tema ? (tema.fechas(Number(fecha.slice(0, 4)))[0]) : fecha, { vistaPrevia: Boolean(tema) });
+      temaDisponible = tema;
+      fechaActual = tema ? tema.fechas(Number(fecha.slice(0, 4)))[0] : fecha;
+      esVistaPrevia = Boolean(tema);
+      aplicarTema(tema, fechaActual, { vistaPrevia: esVistaPrevia });
+      actualizarControlPie();
+      return;
     }
     // Se espera la decisión de la Junta (máximo 1,5 s) para no mostrar un tema que ella apagó.
     const config = await Promise.race([leerConfig(), new Promise(listo => setTimeout(listo, 1500, null))]);
-    aplicarTema(temaConConfig(fecha, config), fecha);
+    const tema = temaConConfig(fecha, config);
+    temaDisponible = tema;
+    fechaActual = fecha;
+    esVistaPrevia = false;
+    if (tema && !temaDesactivado()) aplicarTema(tema, fecha);
+    actualizarControlPie();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar);
