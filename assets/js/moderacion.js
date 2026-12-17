@@ -11,7 +11,7 @@ const pendingList = document.querySelector("#pending-list");
 const panelStatus = document.querySelector("#panel-status");
 const fileSize = bytes => bytes ? `${(bytes / 1024 / 1024).toFixed(2)} MB` : "Tamaño no indicado";
 
-const docentesLabels = ["Actividad inicial / Exploratorio", "Juego", "Cotidiano", "Guía didáctica", "Unidad didáctica", "Planeamiento", "Tarea", "Recurso tecnológico", "Movilización de Conocimientos", "Debate", "Discusión matemática", "Trabajo independiente", "Guía de Trabajo Autónomo"];
+const docentesLabels = ["Actividad inicial / Exploratorio", "Juego", "Cotidiano", "Guía didáctica", "Unidad didáctica", "Planeamiento", "Tarea", "Recurso tecnológico", "Movilización de Conocimientos", "Debate", "Discusión matemática", "Trabajo independiente", "Guía de Trabajo Autónomo", "Evaluación a Distancia", "Material a Distancia", "Examen"];
 const academicoLabels = ["Solución", "Prueba escrita", "Quiz", "Reposición", "Investigación", "Apuntes", "Resumen"];
 const typeMap = {
   "Actividad inicial / Exploratorio": "Actividad", Cotidiano: "Actividad", Tarea: "Actividad",
@@ -19,7 +19,8 @@ const typeMap = {
   Planeamiento: "Planeamiento", "Recurso tecnológico": "Recurso digital",
   "Movilización de Conocimientos": "Actividad", Debate: "Actividad",
   "Discusión matemática": "Actividad", "Trabajo independiente": "Actividad",
-  "Guía de Trabajo Autónomo": "Guía didáctica",
+  "Guía de Trabajo Autónomo": "Guía didáctica", "Evaluación a Distancia": "Examen",
+  "Material a Distancia": "Guía didáctica", Examen: "Examen",
   Solución: "Solución", "Prueba escrita": "Examen", Quiz: "Examen",
   Reposición: "Examen", Investigación: "Apuntes", Apuntes: "Apuntes", Resumen: "Apuntes"
 };
