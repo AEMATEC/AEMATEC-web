@@ -263,7 +263,7 @@
       document.querySelector("#modal-author").textContent = resource.author || "No indicado";
       document.querySelector("#modal-materials").textContent = resource.materials || "No indicados";
       document.querySelector("#modal-internet").textContent = resource.requiresInternet ? "Sí" : "No";
-      document.querySelector("#modal-file").textContent = `${(resource.extension || "").toUpperCase()} · ${formatSize(resource.size)}`;
+      document.querySelector("#modal-file").textContent = resource.extension ? `${resource.extension.toUpperCase()} · ${formatSize(resource.size)}` : "Enlace externo";
       document.querySelector("#modal-date").textContent = formatDate(resource.createdAt);
       document.querySelector("#modal-open").href = enlaceArchivo(resource);
       document.querySelector("#modal-download").href = enlaceArchivo(resource);

@@ -13,7 +13,7 @@ service firebase.storage {
       // Cualquiera puede subir material nuevo; solo un moderador puede reemplazar un archivo existente.
       allow write: if section in ['docentes', 'academico']
         && request.resource.size <= 25 * 1024 * 1024
-        && fileName.matches('^[a-f0-9-]+(-explicacion)?\\.(pdf|docx|pptx|xlsx|zip|ggb)$')
+        && fileName.matches('^[a-f0-9-]+(-explicacion)?\\.(pdf|docx|pptx|xlsx|zip|ggb|html)$')
         && request.resource.contentType in [
           'application/pdf',
           'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
@@ -21,6 +21,7 @@ service firebase.storage {
           'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
           'application/zip', 'application/x-zip-compressed',
           'application/vnd.geogebra.file',
+          'text/html',
           'application/octet-stream'
         ]
         && (resource == null || isModerator());
