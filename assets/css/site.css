@@ -54,7 +54,7 @@
 .site-nav {
   display: flex;
   align-items: center;
-  gap: 2rem;
+  gap: clamp(1rem, 1.8vw, 1.75rem);
   font-size: 14px;
   font-weight: 600;
 }
@@ -64,6 +64,7 @@
   text-decoration: none;
   padding: 0.5rem 0;
   border-bottom: 2px solid transparent;
+  white-space: nowrap;
   transition: color 180ms ease, transform 180ms ease, background-color 180ms ease;
 }
 

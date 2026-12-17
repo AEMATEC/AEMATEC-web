@@ -90,7 +90,7 @@ revisa la pestaña **Actions** del repositorio en GitHub.
   diseño están en README → «Diseño de la portada». El único botón flotante del sitio es el asistente: no vuelvas a
   agregar el del Arcade ni la pestaña de la Pizarra (se abren desde la portada). Las
   carpetas de Documentación son enlaces de SharePoint que solo abren con cuenta `@estudiantec.cr`: no copies sus
-  archivos al repositorio. Por decisión de la Junta, Documentación todavía no va en el menú ni en `site-pages.js`.
+  archivos al repositorio.
 - Si agregas o renombras una página, agrégala también en `assets/js/site-pages.js` (buscador de la portada y
   asistente).
 - Mientras el sitio no sea público, una página se puede renombrar sin dejar redirección: actualiza todos los enlaces
