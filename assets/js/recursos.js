@@ -71,7 +71,7 @@ export async function eliminarRecurso(id, resource) {
 }
 
 // Ícono de Font Awesome según la extensión del archivo (sin la clase de estilo).
-export const iconFor = extension => extension === "pdf" ? "fa-file-pdf" : extension === "pptx" ? "fa-file-powerpoint" : extension === "docx" ? "fa-file-word" : extension === "ggb" ? "fa-shapes" : "fa-file-lines";
+export const iconFor = extension => extension === "pdf" ? "fa-file-pdf" : extension === "pptx" ? "fa-file-powerpoint" : extension === "docx" ? "fa-file-word" : extension === "html" ? "fa-file-code" : extension === "ggb" ? "fa-shapes" : "fa-file-lines";
 
 // Clases completas del ícono: "fa-shapes" solo existe en el estilo sólido.
 export const claseIcono = extension => `${extension === "ggb" ? "fa-solid" : "fa-regular"} ${iconFor(extension)}`;

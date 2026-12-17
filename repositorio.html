@@ -302,7 +302,7 @@
       document.querySelector("#global-modal-topic").textContent = resource.topic || "No indicado";
       document.querySelector("#global-modal-author").textContent = resource.author || "No indicado";
       document.querySelector("#global-modal-materials").textContent = resource.materials || "No indicados";
-      document.querySelector("#global-modal-file").textContent = `${(resource.extension || "").toUpperCase()} · ${formatSize(resource.size)}`;
+      document.querySelector("#global-modal-file").textContent = resource.extension ? `${resource.extension.toUpperCase()} · ${formatSize(resource.size)}` : "Enlace externo";
       document.querySelector("#global-modal-internet").textContent = resource.requiresInternet ? "Sí" : "No";
       document.querySelector("#global-modal-date").textContent = formatDate(resource.createdAt);
       document.querySelector("#global-modal-open").href = enlaceArchivo(resource);

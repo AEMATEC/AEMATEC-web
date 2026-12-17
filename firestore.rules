@@ -248,7 +248,7 @@ service cloud.firestore {
     // para borrar el archivo, así que solo puede apuntar a la carpeta de recursos de su sección.
     function rutaDeRecurso(ruta, seccion, sufijo) {
       return ruta is string
-        && ruta.matches('recursos/' + seccion + '/[a-f0-9-]+' + sufijo + '[.](pdf|docx|pptx|xlsx|zip|ggb)');
+        && ruta.matches('recursos/' + seccion + '/[a-f0-9-]+' + sufijo + '[.](pdf|docx|pptx|xlsx|zip|ggb|html)');
     }
 
     match /resources/{resourceId} {
@@ -269,7 +269,7 @@ service cloud.firestore {
         && request.resource.data.course is string && request.resource.data.course.size() <= 80
         && request.resource.data.courseCode is string && request.resource.data.courseCode.size() <= 20
         && enlaceSeguro(request.resource.data.explanationUrl, true)
-        && (!('fileUrl' in request.resource.data) || enlaceSeguro(request.resource.data.fileUrl, false))
+        && 'fileUrl' in request.resource.data && enlaceSeguro(request.resource.data.fileUrl, false)
         && (!('storagePath' in request.resource.data) || request.resource.data.storagePath == ''
           || rutaDeRecurso(request.resource.data.storagePath, request.resource.data.section, ''))
         && (!('explanation' in request.resource.data) || request.resource.data.explanation == null
@@ -279,7 +279,7 @@ service cloud.firestore {
             && rutaDeRecurso(request.resource.data.explanation.storagePath, request.resource.data.section, '-explicacion')))
         && request.resource.data.requiresInternet is bool
         && request.resource.data.type in ['Actividad', 'Juego', 'Planeamiento', 'Guía didáctica', 'Recurso digital', 'Examen', 'Apuntes', 'Solución', 'Práctica']
-        && request.resource.data.extension in ['', 'pdf', 'docx', 'pptx', 'xlsx', 'zip', 'ggb']
+        && request.resource.data.extension in ['', 'pdf', 'docx', 'pptx', 'xlsx', 'zip', 'ggb', 'html']
         && request.resource.data.size is number && request.resource.data.size <= 25 * 1024 * 1024
         && request.resource.data.status == 'pending'
         && request.resource.data.published == false

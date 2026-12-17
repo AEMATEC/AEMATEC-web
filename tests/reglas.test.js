@@ -47,7 +47,7 @@ const recursoNuevo = cambios => ({
   title: "Práctica de límites", description: "Ejercicios resueltos", section: "academico", type: "Práctica",
   labels: ["Cálculo"], grade: "", educationalCycle: "", course: "Cálculo I", courseCode: "MA1102",
   author: "Comunidad MATEC", materials: "", requiresInternet: false, explanationUrl: "",
-  extension: "pdf", size: 1024, status: "pending", published: false, ...cambios
+  extension: "pdf", size: 1024, fileUrl: "https://ejemplo.com/practica.pdf", status: "pending", published: false, ...cambios
 });
 
 describe("Junta Directiva (RI Art. 143)", () => {
@@ -320,6 +320,11 @@ describe("Biblioteca: recursos y moderación", () => {
     await assertSucceeds(addDoc(collection(db, "resources"), recursoNuevo({ fileUrl: "https://ejemplo.com/guia.pdf", explanationUrl: "https://youtu.be/abc" })));
     await assertFails(addDoc(collection(db, "resources"), recursoNuevo({ fileUrl: "javascript:alert(1)" })));
     await assertFails(addDoc(collection(db, "resources"), recursoNuevo({ fileUrl: "http://ejemplo.com/guia.pdf" })));
+    await assertFails(addDoc(collection(db, "resources"), recursoNuevo({ fileUrl: "" })));
+    const sinArchivoNiEnlace = recursoNuevo({ storagePath: "", extension: "", size: 0 });
+    delete sinArchivoNiEnlace.fileUrl;
+    await assertFails(addDoc(collection(db, "resources"), sinArchivoNiEnlace));
+    await assertSucceeds(addDoc(collection(db, "resources"), recursoNuevo({ storagePath: "", extension: "", size: 0, fileUrl: "https://ejemplo.com/recurso" })));
     await assertFails(addDoc(collection(db, "resources"), recursoNuevo({ explanationUrl: "javascript:alert(1)" })));
     const explicacion = { storagePath: "recursos/academico/0f3a-explicacion.pdf", fileUrl: "https://ejemplo.com/explicacion.pdf", extension: "pdf", size: 10 };
     await assertSucceeds(addDoc(collection(db, "resources"), recursoNuevo({ explanation: explicacion })));
@@ -330,6 +335,7 @@ describe("Biblioteca: recursos y moderación", () => {
     const db = anonimo().firestore();
     const explicacion = { storagePath: "recursos/academico/0f3a-1b2c-explicacion.pdf", fileUrl: "https://ejemplo.com/e.pdf", extension: "pdf", size: 10 };
     await assertSucceeds(addDoc(collection(db, "resources"), recursoNuevo({ storagePath: "recursos/academico/0f3a-1b2c.pdf", explanation: explicacion })));
+    await assertSucceeds(addDoc(collection(db, "resources"), recursoNuevo({ storagePath: "recursos/docentes/0f3a-1b2c.html", section: "docentes", extension: "html", grade: "Primaria", educationalCycle: "Primaria" })));
     await assertSucceeds(addDoc(collection(db, "resources"), recursoNuevo({ storagePath: "" })));
     await assertFails(addDoc(collection(db, "resources"), recursoNuevo({ storagePath: "inventario/biblioteca/portada.jpg" })));
     await assertFails(addDoc(collection(db, "resources"), recursoNuevo({ storagePath: "recursos/docentes/0f3a-1b2c.pdf" })));
@@ -424,13 +430,14 @@ describe("Trámites (los crea solo el servidor)", () => {
 
 describe("Storage", () => {
   const pdf = new Uint8Array([37, 80, 68, 70]);
-  test("se puede subir un PDF de material con nombre válido", async () => {
+  test("se puede subir un PDF o HTML de material con nombre válido", async () => {
     const storage = anonimo().storage("biblioteca-aematec.firebasestorage.app");
     await assertSucceeds(uploadBytes(ref(storage, "recursos/academico/0f3a-1b2c.pdf"), pdf, { contentType: "application/pdf" }));
+    await assertSucceeds(uploadBytes(ref(storage, "recursos/docentes/0f3a-1b2c.html"), pdf, { contentType: "text/html" }));
   });
-  test("no se aceptan tipos de archivo ejecutables", async () => {
+  test("no se aceptan tipos de archivo no permitidos", async () => {
     const storage = anonimo().storage("biblioteca-aematec.firebasestorage.app");
-    await assertFails(uploadBytes(ref(storage, "recursos/academico/0f3a-1b2c.html"), pdf, { contentType: "text/html" }));
+    await assertFails(uploadBytes(ref(storage, "recursos/academico/0f3a-1b2c.js"), pdf, { contentType: "application/javascript" }));
   });
   test("solo la Junta sube fotos del inventario", async () => {
     const foto = ["inventario/biblioteca/0f3a.png", new Uint8Array([137, 80, 78, 71]), { contentType: "image/png" }];
