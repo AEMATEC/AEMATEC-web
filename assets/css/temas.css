@@ -55,7 +55,7 @@ html[data-tema]:not([data-sitio="arcade"]) .site-header { background: var(--tema
 .tema-aviso__icono--texto { font-family: "Source Serif 4", serif; font-size: 2rem; font-weight: 600; line-height: 1; }
 .tema-aviso__texto { margin: 0; flex: 1; }
 .tema-aviso__acciones { display: flex; align-items: center; gap: 0.25rem; flex-shrink: 0; }
-.tema-aviso__detener {
+.tema-aviso__detener, .tema-aviso__quitar {
   border: 0;
   background: none;
   padding: 0.35rem 0.4rem;
@@ -77,7 +77,7 @@ html[data-tema]:not([data-sitio="arcade"]) .site-header { background: var(--tema
   color: #405769;
   cursor: pointer;
 }
-.tema-aviso__cerrar:hover, .tema-aviso__detener:hover { color: #0D2B45; background: #F1F5F7; }
+.tema-aviso__cerrar:hover, .tema-aviso__detener:hover, .tema-aviso__quitar:hover { color: #0D2B45; background: #F1F5F7; }
 
 @keyframes tema-aparecer { from { opacity: 0; transform: translateY(16px) scale(.92); } to { opacity: 1; transform: none; } }
 

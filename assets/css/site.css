@@ -50,8 +50,6 @@
 }
 
 .site-brand img { width: 154px; height: auto; }
-.site-brand__divider { width: 1px; height: 2.25rem; background: var(--aematec-border); }
-.site-brand__name { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
 
 .site-nav {
   display: flex;
@@ -169,7 +167,7 @@
 
 /* ---------- Accesibilidad: foco visible y "saltar al contenido" ---------- */
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline: 3px solid var(--aematec-teal); outline-offset: 2px; }
-.site-header :where(a, button):focus-visible, .site-footer a:focus-visible { outline-color: var(--aematec-teal-light); }
+.site-header :where(a, button):focus-visible, .site-footer :where(a, button):focus-visible { outline-color: var(--aematec-teal-light); }
 form:has(> input:focus-visible) { outline: 3px solid var(--aematec-teal); outline-offset: 2px; }
 .skip-link { position: absolute; left: -9999px; top: 0; z-index: 100; background: var(--aematec-navy); color: #FFFFFF; padding: .75rem 1rem; border-radius: 0 0 8px 0; font-weight: 700; }
 .skip-link:focus { left: 0; }
@@ -195,9 +193,19 @@ main[tabindex="-1"]:focus { outline: none; }
 
 .site-footer__brand { display: flex; align-items: center; gap: 1rem; }
 .site-footer__brand img { width: 125px; filter: brightness(0) invert(1); }
-.site-footer__brand span {
+.site-footer__text {
   padding-left: 1rem;
   border-left: 1px solid rgba(255, 255, 255, 0.2);
+}
+.site-footer__junta {
+  margin: 0 0 0.2rem;
+  color: #FFFFFF;
+  font-family: Montserrat, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+.site-footer__text span {
+  display: block;
   color: var(--aematec-footer-text);
   font-size: 14px;
 }
@@ -207,23 +215,32 @@ main[tabindex="-1"]:focus { outline: none; }
 .site-footer__meta p + p { margin-top: 0.25rem; }
 .site-footer__meta a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .site-footer__meta a:hover, .site-footer__meta a:focus-visible { color: #FFFFFF; }
+.site-footer__tema-btn {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.site-footer__tema-btn:hover, .site-footer__tema-btn:focus-visible { color: #FFFFFF; }
 
 /* ---------- Celular ---------- */
 @media (max-width: 767px) {
   .site-header__bar {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: 0.75rem;
     min-height: 0;
     padding: 1rem 0;
   }
 
-  .site-brand { display: contents; }
-  .site-brand img { grid-column: 1; width: 92px; }
-  .site-brand__divider { display: none; }
-  .site-brand__name { grid-column: 2; font-size: 0.82rem; text-align: center; }
+  .site-brand { grid-column: 1; }
+  .site-brand img { width: 112px; }
 
-  .site-menu-toggle { display: flex; grid-column: 3; }
+  .site-menu-toggle { display: flex; grid-column: 2; }
 
   .site-nav {
     display: none;
@@ -246,7 +263,7 @@ main[tabindex="-1"]:focus { outline: none; }
 
   .site-footer__bar { flex-direction: column; align-items: flex-start; gap: 1rem; }
   .site-footer__brand { flex-direction: column; align-items: flex-start; }
-  .site-footer__brand span { padding-left: 0; border-left: 0; }
+  .site-footer__text { padding-left: 0; border-left: 0; }
   .site-footer__meta { text-align: left; }
 }
 
