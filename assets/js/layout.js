@@ -5,7 +5,7 @@
 //   ...contenido...
 //   <script src="assets/js/layout.js" data-part="footer"></script>
 //
-// data-active: inicio | repositorio | inventario | junta | efemerides | tramites
+// data-active: inicio | repositorio | inventario | junta | efemerides | tramites | documentacion
 // data-sub (solo Repositorio): inicio | docentes | academicos | subir | moderacion
 // Para agregar o renombrar una página del menú, edita solo las listas de abajo.
 (() => {
@@ -18,7 +18,8 @@
     { id: "inventario", label: "Inventario", href: "inventario.html" },
     { id: "junta", label: "Junta Directiva", href: "junta-directiva.html" },
     { id: "efemerides", label: "Efemérides", href: "efemerides.html" },
-    { id: "tramites", label: "Trámites", href: "tramites.html" }
+    { id: "tramites", label: "Trámites", href: "tramites.html" },
+    { id: "documentacion", label: "Documentación", href: "documentacion.html" }
   ];
 
   const SUBMENUS = {

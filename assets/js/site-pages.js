@@ -16,6 +16,7 @@ export const SITE_PAGES = [
   { title: "Pizarra de anuncios", desc: "Noticias, recordatorios y avisos de la comunidad, y la pregunta quincenal de la Junta.", href: "pizarra.html", kw: "pizarra anuncios noticias recordatorios avisos pregunta quincenal respuestas comunidad" },
   { title: "Efemérides", desc: "Calendario de fechas internacionales, de Costa Rica, de matemática y de AEMATEC.", href: "efemerides.html", kw: "efemerides calendario fechas dias feriados celebraciones aniversarios pi independencia" },
   { title: "Trámites", desc: "Solicitudes a la Junta, postulaciones, AGEC y consultas o denuncias a Fiscalía.", href: "tramites.html", kw: "tramite solicitud postulacion agec denuncia fiscalia" },
+  { title: "Documentación", desc: "Reglamentos, actas, memorandos, finanzas e informes de labores de la asociación (requiere correo @estudiantec.cr).", href: "documentacion.html", kw: "documentacion documentos reglamentos actas memorandos finanzas informes labores sharepoint teams" },
   { title: "Privacidad, términos y cookies", desc: "Cómo tratamos tus datos, condiciones de uso del sitio y cookies.", href: "legal.html", kw: "privacidad datos personales terminos condiciones cookies derechos autor borrar" },
   { title: "Arcade AEMATEC", desc: "Minijuegos de la asociación para pasar el rato.", href: "arcade.html", kw: "juegos arcade minijuegos" }
 ];
